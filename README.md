@@ -1,3 +1,34 @@
+# Team 12 (Parallax) submission
+
+GUNASAGAR D · NITHESH B S · VIKAS Y K · NAGA VENKATA AKHILESH CHANDALURI
+
+**Report:** [`Team12_Parallax_Report.pdf`](Team12_Parallax_Report.pdf) (answers to Q1 to Q13, the four functions explained, what broke, LLM log, who did what).
+
+| Model | Bits | Board accuracy (kernel c) | Fastest on board | Same answer as our `int_forward` (c) |
+|---|---|---|---|---|
+| float | 32 | 0.925 | 2,537 µs (sram + c) | 120/120 |
+| ptq8 | 8 | 0.917 | 722 µs (sram + simd) | 120/120 |
+| ptq2 | 2 | 0.592 | 723 µs (sram + simd) | 120/120 |
+| qat2 | 2 | 0.967 (0.950 with simd) | 723 µs (sram + simd) | 120/120 |
+
+**We would ship qat2, weights in internal SRAM, kernel simd.**
+
+| What | Where |
+|---|---|
+| Notebook with outputs (TEAM = 12, four TODOs) | `doorbell_gesture.ipynb` |
+| Four models | `model_float.npz`, `model_ptq8.npz`, `model_ptq2.npz`, `model_qat2.npz` |
+| Four board results | `results_float.json`, `results_ptq8.json`, `results_ptq2.json`, `results_qat2.json` |
+| Second run of qat2 (timing repeatability, within 0.10%) | `results_qat2_run2.json` |
+| Sketch as uploaded (`model.h` holds qat2, the last model measured) | `doorbell_gesture/` |
+| Plots | `gestures.png`, `ptq_vs_qat.png`, `placement.png`, `verdict.png` |
+
+Setup used: Python 3.12, PyTorch 2.5.5 (CPU), Arduino IDE with esp32 by Espressif Systems 3.3.13, board on the native **USB** port (COM6).
+One change to the kit: `board_link.py` sends each stream frame in 64-byte pieces, because the S3's native-USB receive buffer dropped bytes from whole 1,215-byte frames (details in the report).
+
+---
+
+*The course README follows, unchanged.*
+
 # Assignments 3 and 4 (combined): The Doorbell That Reads Your Hand
 
 **AI255TBD Edge AI · Module 3 (Quantised Model Deployment) and Module 4 (Motion Model and Hardware Analysis)**
